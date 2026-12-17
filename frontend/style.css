@@ -1,0 +1,480 @@
+
+/* ================================
+   DIGITAL LIBRARY - SOFT AESTHETIC
+================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'DM Sans', sans-serif;
+}
+
+:root {
+    --cream: #fbf8f3;
+    --lavender: #eee8f8;
+    --purple: #8065a8;
+    --dark-purple: #574471;
+    --sage: #dce8dc;
+    --text: #40394b;
+    --muted: #898194;
+    --white: #ffffff;
+}
+
+body {
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: rgba(255, 255, 255, 0.88);
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee8f1;
+    box-shadow: 0 3px 15px rgba(75, 55, 100, 0.04);
+}
+
+.navbar h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark-purple);
+    font-size: 25px;
+}
+
+/* BUTTONS */
+
+button {
+    background: var(--purple);
+    color: white;
+    border: none;
+    padding: 12px 21px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+
+button:hover {
+    background: var(--dark-purple);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(128, 101, 168, 0.2);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* WELCOME / LOGIN PAGE */
+
+.login-container {
+    min-height: 88vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 45px 20px;
+    background:
+        radial-gradient(circle at 15% 20%, #eee5fa 0%, transparent 32%),
+        radial-gradient(circle at 85% 80%, #e4eee2 0%, transparent 30%),
+        var(--cream);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 490px;
+    padding: 48px 45px;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.92);
+    text-align: center;
+    border: 1px solid #eee8f2;
+    box-shadow: 0 18px 55px rgba(91, 68, 117, 0.10);
+    animation: appear 0.7s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-card::before {
+    content: "✦  A LITTLE SPACE FOR EVERY CURIOUS MIND  ✦";
+    display: block;
+    color: var(--purple);
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.login-card h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    line-height: 1.25;
+    color: var(--dark-purple);
+    margin-bottom: 15px;
+}
+
+.login-card > p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.login-card form {
+    text-align: left;
+}
+
+.login-card label {
+    color: var(--text);
+    font-size: 13px;
+}
+
+/* FORMS */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+label {
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #e5deeb;
+    border-radius: 11px;
+    font-size: 14px;
+    background: #fdfcff;
+    color: var(--text);
+    outline: none;
+    transition: 0.25s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #a58bc5;
+    box-shadow: 0 0 0 3px rgba(165, 139, 197, 0.12);
+}
+
+input::placeholder {
+    color: #aaa3b2;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.login-card form button {
+    margin-top: 13px;
+    padding: 14px;
+    border-radius: 13px;
+    font-size: 15px;
+    background: var(--purple);
+}
+
+#loginMessage, #uploadMessage {
+    margin-top: 16px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* DASHBOARDS */
+
+.dashboard {
+    padding: 45px 7%;
+    animation: appear 0.5s ease;
+}
+
+.dashboard h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark-purple);
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.dashboard > p {
+    margin-bottom: 28px;
+    color: var(--muted);
+}
+
+/* ADMIN PANEL */
+
+.panel {
+    background: white;
+    padding: 32px;
+    border-radius: 22px;
+    border: 1px solid #eee8f2;
+    box-shadow: 0 8px 28px rgba(75, 55, 100, 0.06);
+    margin: 25px 0 40px;
+    max-width: 750px;
+}
+
+.panel h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark-purple);
+    margin-bottom: 22px;
+}
+
+/* FILTERS */
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+    align-items: center;
+}
+
+.filter-bar select {
+    width: auto;
+    min-width: 170px;
+}
+
+.filter-bar button {
+    background: #eae3f4;
+    color: var(--dark-purple);
+}
+
+.filter-bar button:hover {
+    background: #d9cbea;
+}
+
+/* BOOK CARDS */
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+    margin-top: 22px;
+}
+
+.book-card {
+    background: white;
+    padding: 25px;
+    border-radius: 19px;
+    border: 1px solid #eee8f2;
+    box-shadow: 0 5px 20px rgba(75, 55, 100, 0.05);
+    transition: 0.3s ease;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(75, 55, 100, 0.10);
+}
+
+.book-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark-purple);
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.book-card p {
+    margin: 9px 0;
+    color: var(--muted);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.book-card .book-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.book-card a {
+    display: inline-block;
+    text-decoration: none;
+    background: #eae3f4;
+    color: var(--dark-purple);
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.book-card a:hover {
+    background: #d9cbea;
+}
+
+.book-card button {
+    padding: 10px 14px;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* DELETE BUTTON */
+
+.delete-book-btn {
+    background: #f5e3e4;
+    color: #a34f59;
+}
+
+.delete-book-btn:hover {
+    background: #edcfd2;
+}
+
+/* EDIT BUTTON */
+
+.edit-book-btn {
+    background: #e3eee4;
+    color: #527456;
+}
+
+.edit-book-btn:hover {
+    background: #cddfce;
+}
+
+/* ANIMATION */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+    .navbar {
+        padding: 16px 5%;
+    }
+
+    .navbar h2 {
+        font-size: 20px;
+    }
+
+    .login-card {
+        padding: 35px 23px;
+    }
+
+    .login-card h1 {
+        font-size: 30px;
+    }
+
+    .dashboard {
+        padding: 28px 5%;
+    }
+
+    .dashboard h1 {
+        font-size: 28px;
+    }
+
+    .panel {
+        padding: 23px;
+    }
+
+    .filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-bar select {
+        width: 100%;
+    }
+}
+
+
+/* ===== ADMIN DASHBOARD BOOK CARDS ===== */
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+    margin-top: 25px;
+}
+
+.book-card {
+    background: #fffdf9;
+    border: 1px solid #e9e1ef;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 5px 18px rgba(87, 68, 113, 0.07);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(87, 68, 113, 0.13);
+}
+
+.book-card h3 {
+    color: #574471;
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.book-card p {
+    color: #777080;
+    font-size: 14px;
+    margin: 9px 0;
+    line-height: 1.6;
+}
+
+.book-card a {
+    display: inline-block;
+    color: #8065a8;
+    font-weight: 600;
+    text-decoration: none;
+    margin-top: 12px;
+}
+
+.book-card a:hover {
+    color: #574471;
+    text-decoration: underline;
+}
+
+.book-card button {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    margin: 8px 5px 0 0;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.book-card .edit-book-btn {
+    background: #e8e0f3;
+    color: #574471;
+}
+
+.book-card .delete-book-btn {
+    background: #f4e2df;
+    color: #985c55;
+}
+
+.book-card button:hover {
+    transform: translateY(-2px);
+    opacity: 0.85;
+}
+
+
+/* Make Edit button sage green */
+.book-card button.edit-book-btn {
+    background: #dcebdc !important;
+    color: #456b4b !important;
+    border: 1px solid #c3d9c3;
+}
+
+.book-card button.edit-book-btn:hover {
+    background: #c9dfc9 !important;
+    color: #35583b !important;
+}

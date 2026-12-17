@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Library</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <h2>📚 Digital Library</h2>
+        <button id="logoutBtn" class="hidden" onclick="logout()">Logout</button>
+    </header>
+
+    <!-- LOGIN PAGE -->
+    <section id="loginPage" class="login-container">
+        <div class="login-card">
+            <h1>Welcome to Digital Library</h1>
+            <p>Access your academic resources in one place.</p>
+
+            <form id="loginForm">
+                <label>Email</label>
+                <input type="email" id="email" required
+                       placeholder="Enter your email">
+
+                <label>Password</label>
+                <input type="password" id="password" required
+                       placeholder="Enter your password">
+
+                <button type="submit">Login</button>
+            </form>
+
+            <p id="loginMessage"></p>
+        </div>
+    </section>
+
+    <!-- ADMIN DASHBOARD -->
+    <section id="adminDashboard" class="dashboard hidden">
+        <h1>Admin Dashboard</h1>
+        <p>Welcome, <span id="adminName"></span>!</p>
+
+        <div class="panel">
+            <h2>Add New Book</h2>
+
+            <form id="bookForm">
+                <label>Book Title</label>
+                <input type="text" name="title" required>
+
+                <label>Author</label>
+                <input type="text" name="author">
+
+                <label>Category</label>
+                <select name="segment" required>
+                    <option value="E-Curricular">E-Curricular</option>
+                    <option value="Others">Others</option>
+                </select>
+
+                <label>Department</label>
+                <select name="stream">
+                    <option value="">Select Department</option>
+                    <option value="CSE">CSE</option>
+                    <option value="Biotechnology">Biotechnology</option>
+                    <option value="Civil">Civil</option>
+                    <option value="Mechanical">Mechanical</option>
+                    <option value="ECE">ECE</option>
+                    <option value="EEE">EEE</option>
+                </select>
+
+                <label>Subject</label>
+                <input type="text" name="subject"
+                       placeholder="Example: Operating Systems">
+
+                <label>Description</label>
+                <textarea name="description"></textarea>
+
+                <label>PDF Type</label>
+                <select name="pdf_type" id="pdfType">
+                    <option value="upload">Upload PDF</option>
+                    <option value="link">External PDF Link</option>
+                </select>
+
+                <div id="uploadField">
+                    <label>Select PDF</label>
+                    <input type="file" name="pdf"
+                           accept=".pdf,application/pdf">
+                </div>
+
+                <div id="linkField" class="hidden">
+                    <label>PDF Link</label>
+                    <input type="url" name="pdf_link"
+                           placeholder="https://example.com/book.pdf">
+                </div>
+
+                <button type="submit">Add Book</button>
+            </form>
+
+            <p id="uploadMessage"></p>
+        </div>
+
+        <h2>Uploaded Books</h2>
+        <div id="adminBooks" class="book-grid"></div>
+    </section>
+
+    
+<!-- STUDENT DASHBOARD -->
+<section id="studentDashboard" class="dashboard hidden">
+
+    <h1>Student Dashboard</h1>
+    <p>Welcome, <span id="studentName"></span>!</p>
+
+    <div class="filter-bar">
+        <select id="categoryFilter">
+            <option value="All">All Books</option>
+            <option value="E-Curricular">E-Curricular</option>
+            <option value="Others">Others</option>
+        </select>
+
+        <select id="departmentFilter">
+            <option value="All">All Departments</option>
+            <option value="CSE">CSE</option>
+            <option value="Biotechnology">Biotechnology</option>
+            <option value="Civil">Civil</option>
+            <option value="Mechanical">Mechanical</option>
+            <option value="ECE">ECE</option>
+            <option value="EEE">EEE</option>
+        </select>
+
+        <button type="button" id="showSavedBtn">
+            Saved Books
+        </button>
+
+        <button type="button" id="showAllBtn">
+            All Books
+        </button>
+    </div>
+
+    <!-- STUDENT BOOKS -->
+    <div id="studentBooks" class="book-grid"></div>
+
+    <!-- BOOK REVIEWS SECTION -->
+    <section id="reviewsSection" class="reviews-section hidden">
+
+        <h2>Book Reviews</h2>
+
+        <p id="reviewBookTitle"></p>
+
+        <!-- REVIEW FORM -->
+        <form id="reviewForm">
+
+            <textarea
+                id="reviewText"
+                placeholder="Write your review about this book..."
+                required
+            ></textarea>
+
+            <button type="submit" id="submitReviewBtn">
+                Submit Review
+            </button>
+
+            <p id="reviewMessage"></p>
+
+        </form>
+
+        <!-- DISPLAY REVIEWS -->
+        <div id="bookReviews"></div>
+
+    </section>
+
+</section>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
